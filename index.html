@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>📚 Smart Study Planner</h1>
+            <p>Plan your exam preparation effectively</p>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Add Subject Section -->
+            <section class="add-subject-section">
+                <h2>Add Subjects</h2>
+                <div class="form-group">
+                    <input type="text" id="subjectName" placeholder="Subject Name (e.g., Mathematics)">
+                    <input type="date" id="examDate" placeholder="Exam Date">
+                    <input type="number" id="hoursPerDay" placeholder="Hours per day" min="1" max="24" value="2">
+                    <button id="addSubjectBtn" class="btn btn-primary">Add Subject</button>
+                </div>
+            </section>
+
+            <!-- Subjects List -->
+            <section class="subjects-section">
+                <h2>Your Subjects</h2>
+                <div id="subjectsList" class="subjects-list">
+                    <p class="empty-state">No subjects added yet. Add your first subject above!</p>
+                </div>
+            </section>
+
+            <!-- Study Timetable -->
+            <section class="timetable-section">
+                <h2>Study Timetable</h2>
+                <div id="timetable" class="timetable">
+                    <p class="empty-state">Add subjects to generate your study timetable</p>
+                </div>
+            </section>
+
+            <!-- Progress Dashboard -->
+            <section class="dashboard-section">
+                <h2>Progress Dashboard</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Subjects</h3>
+                        <p class="stat-value" id="totalSubjects">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Study Hours Today</h3>
+                        <p class="stat-value" id="hoursToday">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Completed Tasks</h3>
+                        <p class="stat-value" id="completedTasks">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Days Until Next Exam</h3>
+                        <p class="stat-value" id="daysUntilExam">-</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Daily Tasks -->
+            <section class="tasks-section">
+                <h2>Today's Study Tasks</h2>
+                <div id="dailyTasks" class="daily-tasks">
+                    <p class="empty-state">No tasks for today</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for editing subjects -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Edit Subject</h2>
+            <div class="form-group">
+                <input type="text" id="editSubjectName" placeholder="Subject Name">
+                <input type="date" id="editExamDate" placeholder="Exam Date">
+                <input type="number" id="editHoursPerDay" placeholder="Hours per day" min="1" max="24">
+                <button id="saveEditBtn" class="btn btn-primary">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
